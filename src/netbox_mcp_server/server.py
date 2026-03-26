@@ -9,6 +9,7 @@ from fastmcp import FastMCP
 from pydantic import Field
 
 from netbox_mcp_server.config import Settings, configure_logging
+from netbox_mcp_server.graphql_tools import register_graphql_tools
 from netbox_mcp_server.netbox_client import NetBoxRestClient
 from netbox_mcp_server.netbox_types import NETBOX_OBJECT_TYPES
 
@@ -698,6 +699,8 @@ def main() -> None:
         if plugin_types:
             NETBOX_OBJECT_TYPES.update(plugin_types)
             asyncio.run(_update_tool_descriptions())
+
+    register_graphql_tools(mcp, netbox)
 
     try:
         if settings.transport == "stdio":
